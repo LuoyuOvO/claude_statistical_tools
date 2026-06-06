@@ -1,0 +1,26 @@
+{
+  "name": "claude_statistical_tools",
+  "version": "1.0.0",
+  "description": "统计分析 Claude Code 和 Cursor 会话中 skill/mcp/rule 的使用情况",
+  "main": "src/api.js",
+  "scripts": {
+    "start": "node src/api.js",
+    "dev": "node src/api.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LuoyuOvO/claude_statistical_tools.git"
+  },
+  "keywords": ["claude", "cursor", "statistics", "analytics"],
+  "author": "Luoyu",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/LuoyuOvO/claude_statistical_tools/issues"
+  },
+  "homepage": "https://github.com/LuoyuOvO/claude_statistical_tools#readme",
+  "dependencies": {
+    "express": "^5.2.1",
+    "glob": "^13.0.6"
+  }
+}

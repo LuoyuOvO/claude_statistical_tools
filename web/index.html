@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude & Cursor 统计分析</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- 头部导航 -->
+  <header>
+    <div class="header-left">
+      <h1>📊 Claude & Cursor 统计分析</h1>
+      <span class="badge" id="data-status">加载中...</span>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="overview">📊 概览</button>
+      <button class="tab" data-tab="ranking">🏆 排行榜</button>
+      <button class="tab" data-tab="sessions">💬 会话</button>
+    </nav>
+    <div class="header-right">
+      <button id="btn-refresh" title="刷新数据">🔄 刷新</button>
+    </div>
+  </header>
+
+  <!-- 概览页 -->
+  <section id="tab-overview" class="tab-content active">
+    <div class="cards">
+      <div class="card">
+        <div class="card-value" id="total-sessions">-</div>
+        <div class="card-label">总会话数</div>
+        <div class="card-sub" id="sessions-detail"></div>
+      </div>
+      <div class="card">
+        <div class="card-value" id="total-calls">-</div>
+        <div class="card-label">Skill/MCP 调用</div>
+        <div class="card-sub" id="calls-detail"></div>
+      </div>
+      <div class="card">
+        <div class="card-value" id="total-skills">-</div>
+        <div class="card-label">可用 Skills</div>
+        <div class="card-sub" id="skills-detail"></div>
+      </div>
+      <div class="card">
+        <div class="card-value" id="total-mcps">-</div>
+        <div class="card-label">MCP Servers</div>
+        <div class="card-sub" id="mcps-detail"></div>
+      </div>
+    </div>
+    <div class="charts-row">
+      <div class="chart-box">
+        <h3>工具类别分布</h3>
+        <canvas id="chart-type-pie"></canvas>
+      </div>
+      <div class="chart-box wide">
+        <h3>每日调用趋势</h3>
+        <canvas id="chart-timeline"></canvas>
+      </div>
+    </div>
+    <div class="chart-box">
+      <h3>项目调用排行</h3>
+      <canvas id="chart-projects"></canvas>
+    </div>
+  </section>
+
+  <!-- 排行榜页 -->
+  <section id="tab-ranking" class="tab-content">
+    <div class="filter-bar">
+      <label>数据源：</label>
+      <select id="ranking-source">
+        <option value="all">全部</option>
+        <option value="claude">Claude</option>
+        <option value="cursor">Cursor</option>
+      </select>
+    </div>
+    <div class="ranking-grid">
+      <div class="ranking-col">
+        <h3>🏆 Top 10 Skills</h3>
+        <div class="chart-box"><canvas id="chart-top-skills"></canvas></div>
+        <h4 class="unused-title">❌ 从未使用的 Skills</h4>
+        <ul class="unused-list" id="unused-skills"></ul>
+      </div>
+      <div class="ranking-col">
+        <h3>🏆 Top 10 MCPs</h3>
+        <div class="chart-box"><canvas id="chart-top-mcps"></canvas></div>
+        <h4 class="unused-title">❌ 从未使用的 MCP Servers</h4>
+        <ul class="unused-list" id="unused-mcps"></ul>
+      </div>
+      <div class="ranking-col">
+        <h3>🏆 Top 10 Rules</h3>
+        <div class="chart-box"><canvas id="chart-top-rules"></canvas></div>
+        <h4 class="unused-title">❌ 从未触发的 Rules</h4>
+        <ul class="unused-list" id="unused-rules"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 会话页 -->
+  <section id="tab-sessions" class="tab-content">
+    <div class="sessions-layout">
+      <div class="sessions-sidebar">
+        <input type="text" id="session-search" placeholder="搜索项目名...">
+        <div class="session-filters">
+          <button class="filter-btn active" data-source="all">全部</button>
+          <button class="filter-btn" data-source="claude">🟣 Claude</button>
+          <button class="filter-btn" data-source="cursor">🟢 Cursor</button>
+        </div>
+        <ul class="session-list" id="session-list"></ul>
+        <div class="pagination" id="pagination"></div>
+      </div>
+      <div class="sessions-detail" id="session-detail">
+        <div class="empty-state">← 选择一个会话查看详情</div>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

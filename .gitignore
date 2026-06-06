@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+.gitnexus
+.codegraph/
+.playwright-mcp/
+.claude/
+.cursor/
+.wolf/
+AGENTS.md
+CLAUDE.md
